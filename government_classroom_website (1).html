@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joseph Quillen Government Class</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+    body {
+      background: linear-gradient(135deg, #eef2ff, #f8fafc);
+      color: #1e293b;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body.dark {
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+      animation: fadeIn 1s ease-in;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(10px);
+      padding: 15px;
+      position: sticky;
+      top: 0;
+    }
+
+    nav a { cursor: pointer; font-weight: 600; }
+
+    .toggle {
+      position: absolute;
+      right: 20px;
+      top: 15px;
+      cursor: pointer;
+      font-size: 14px;
+      background: #3b82f6;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 10px;
+    }
+
+    .page { display: none; animation: fadeIn 0.5s ease-in; }
+    .active { display: block; }
+
+    .container { max-width: 1100px; margin: auto; padding: 40px 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      transition: 0.3s;
+    }
+
+    body.dark .card { background: #1e293b; }
+
+    .card:hover { transform: translateY(-8px) scale(1.02); }
+
+    .section-title { text-align: center; font-size: 1.8rem; margin-bottom: 20px; }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      border: none;
+      background: #3b82f6;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    footer { text-align: center; padding: 20px; background: #1e3a8a; color: white; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>U.S. Government Class</h1>
+  <p>Explore civics, politics, and your role as a citizen</p>
+  <p style="margin-top:10px; font-size:14px; opacity:0.8;">www.mrquillesclass.com</p>
+</header>
+
+<nav>
+  <a onclick="showPage('intro')">Intro</a>
+  <a onclick="showPage('home')">Home</a>
+  <a onclick="showPage('about')">About Me</a>
+  <a onclick="showPage('syllabus')">Syllabus</a>
+  <a onclick="showPage('assignments')">Assignments</a>
+  <a onclick="showPage('calendar')">Calendar</a>
+  <a onclick="showPage('contact')">Contact</a>
+  <div class="toggle" onclick="toggleDark()">Dark Mode</div>
+</nav>
+
+<!-- INTRO PAGE -->
+<div id="intro" class="page active">
+  <div class="container">
+    <h2 class="section-title">Welcome</h2>
+    <div class="card">
+      <p>Welcome to U.S. Government! This course is designed to help you understand how the government works and your role as a citizen. Throughout this class, you will explore real-world issues, participate in discussions, and build skills that will help you stay informed and engaged in society.</p>
+    </div>
+  </div>
+</div>
+
+<!-- HOME PAGE -->
+<div id="home" class="page">
+  <div class="container">
+    <h2 class="section-title">Announcements</h2>
+    <div class="grid">
+      <div class="card"><p>Welcome! Stay on top of assignments and discussions.</p></div>
+      <div class="card"><p>Debate this week: Should voting be mandatory?</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT ME PAGE -->
+<div id="about" class="page">
+  <div class="container">
+    <h2 class="section-title">About Me</h2>
+    <div class="card">
+      <p>Hello! My name is Joseph, and I am passionate about teaching government and helping students understand the importance of civic engagement. I aim to create a classroom where students feel comfortable sharing ideas, asking questions, and thinking critically about the world around them.</p>
+      <p>In this class, we will focus on real-life connections, current events, and discussions that help you become a more informed citizen.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SYLLABUS PAGE -->
+<div id="syllabus" class="page">
+  <div class="container">
+    <h2 class="section-title">Course Overview</h2>
+    <div class="card"><p>Topics include Constitution, branches, rights, and civic duties.</p></div>
+  </div>
+</div>
+
+<div id="assignments" class="page">
+  <div class="container">
+    <h2 class="section-title">Assignments</h2>
+    <div class="grid">
+      <div class="card"><h3>Week 1</h3><p>Intro to Government</p></div>
+      <div class="card"><h3>Week 2</h3><p>Constitution Analysis</p></div>
+      <div class="card"><h3>Week 3</h3><p>Congress Simulation</p></div>
+    </div>
+  </div>
+</div>
+
+<div id="calendar" class="page">
+  <div class="container">
+    <h2 class="section-title">Calendar</h2>
+    <div class="card">
+      <p>Quiz Friday</p>
+      <p>Project Due Monday</p>
+    </div>
+  </div>
+</div>
+
+<div id="contact" class="page">
+  <div class="container">
+    <h2 class="section-title">Contact</h2>
+    <div class="card">
+      <p>Email: josephquillen7@gmail.com</p>
+      <p>Office Hours: Mon–Fri 3–4 PM</p>
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Message"></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Government Class</p>
+</footer>
+
+<script>
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+}
+
+function toggleDark() {
+  document.body.classList.toggle('dark');
+}
+</script>
+
+</body>
+</html>
